@@ -6,15 +6,21 @@ const GameController = (() => {
   let renderer = null;
   let boardSize = 9;
   let aiLevel = 1;
+  let colorPreference = 'black'; // 'black' | 'random' | 'white'
+  let playerColor = 1; // 1 = Negras, 2 = Blancas
   let aiThinking = false;
   let aiTimeout = null;
+
+  function getAiColor() {
+    return playerColor === 1 ? 2 : 1;
+  }
 
   function init() {
     renderer = new GobanRenderer('main-goban');
     const canvas = document.getElementById('main-goban');
     if (canvas) {
       canvas.addEventListener('mousemove', (e) => {
-        if (aiThinking || engine.gameOver || engine.turn !== 1) return;
+        if (aiThinking || engine.gameOver || engine.turn !== playerColor) return;
         renderer.hoverPos = renderer.getBoardCoordsFromEvent(e);
         renderer.draw(engine);
       });
@@ -23,7 +29,7 @@ const GameController = (() => {
         renderer.draw(engine);
       });
       canvas.addEventListener('click', (e) => {
-        if (aiThinking || engine.gameOver || engine.turn !== 1) return;
+        if (aiThinking || engine.gameOver || engine.turn !== playerColor) return;
         const pos = renderer.getBoardCoordsFromEvent(e);
         if (pos) playerMove(pos.r, pos.c);
       });
@@ -44,6 +50,11 @@ const GameController = (() => {
   function startNewGame(silent = false) {
     if (aiTimeout) clearTimeout(aiTimeout);
     aiThinking = false;
+
+    if (colorPreference === 'black') playerColor = 1;
+    else if (colorPreference === 'white') playerColor = 2;
+    else playerColor = Math.random() < 0.5 ? 1 : 2;
+
     engine.reset(boardSize);
     if (renderer) {
       renderer.hintPos = null;
@@ -53,7 +64,28 @@ const GameController = (() => {
     }
     closeModal();
     updateUI();
-    if (!silent) showToast(`Nueva partida ${boardSize}×${boardSize} contra IA Nivel ${aiLevel}.`, 'info');
+
+    if (!silent) {
+      const colorName = playerColor === 1 ? 'Negras' : 'Blancas';
+      showToast(`Nueva partida ${boardSize}×${boardSize} · Juegas con ${colorName} vs IA Nivel ${aiLevel}.`, 'info');
+    }
+
+    // En Go siempre mueven primero las Negras; si el jugador eligió Blancas, abre la IA
+    if (playerColor === 2) {
+      scheduleAIMove();
+    }
+  }
+
+  function setColorPreference(pref) {
+    if (!['black', 'random', 'white'].includes(pref)) return;
+    colorPreference = pref;
+    document.querySelectorAll('.color-pref-btn').forEach(btn => {
+      const active = btn.getAttribute('data-color') === colorPreference;
+      btn.className = active
+        ? 'color-pref-btn py-2 rounded-xl text-xs font-bold bg-ink text-washi transition flex items-center justify-center gap-1.5'
+        : 'color-pref-btn py-2 rounded-xl text-xs font-bold bg-washiDark text-inkSoft hover:text-ink transition flex items-center justify-center gap-1.5';
+    });
+    startNewGame();
   }
 
   function setBoardSize(size) {
@@ -71,6 +103,7 @@ const GameController = (() => {
     aiLevel = Math.min(5, Math.max(1, Number(lvl) || 1));
     ProgressModule.setAILevel(aiLevel);
     updateAILevelUI();
+    updateUI();
     showToast(`IA ajustada a Nivel ${aiLevel} (${GoAI.LEVEL_INFO[aiLevel].name}).`, 'info');
   }
 
@@ -155,7 +188,7 @@ const GameController = (() => {
   }
 
   function passTurn() {
-    if (aiThinking || engine.gameOver) return;
+    if (aiThinking || engine.gameOver || engine.turn !== playerColor) return;
     engine.pass();
     showToast('Has pasado tu turno.', 'info');
     renderer.draw(engine);
@@ -170,13 +203,14 @@ const GameController = (() => {
 
   function undoMove() {
     if (aiThinking) return;
-    if (engine.history.length === 0) {
-      showToast('No hay jugadas para deshacer.', 'info');
+    const minHistory = playerColor === 2 ? 1 : 0;
+    if (engine.history.length <= minHistory) {
+      showToast('No hay jugadas tuyas para deshacer.', 'info');
       return;
     }
     // Deshacer jugada de IA y jugada del jugador para devolver el turno al humano
     engine.undo();
-    if (engine.turn === 2 && engine.history.length > 0) {
+    if (engine.turn !== playerColor && engine.history.length > minHistory) {
       engine.undo();
     }
     renderer.hintPos = null;
@@ -185,7 +219,7 @@ const GameController = (() => {
   }
 
   function showHint() {
-    if (aiThinking || engine.gameOver || engine.turn !== 1) return;
+    if (aiThinking || engine.gameOver || engine.turn !== playerColor) return;
     const best = GoAI.chooseMove(engine, 5);
     if (best.pass) {
       showToast('La IA sugiere pasar turno.', 'info');
@@ -209,7 +243,8 @@ const GameController = (() => {
 
   function finalizeGame(reason) {
     const terr = engine.territoryMap || engine.calculateTerritory(6.5);
-    const playerWon = reason === 'resign' ? false : terr.winner === 1;
+    const aiColor = getAiColor();
+    const playerWon = reason === 'resign' ? false : terr.winner === playerColor;
 
     const result = ProgressModule.recordMatch({
       won: playerWon,
@@ -238,10 +273,12 @@ const GameController = (() => {
 
     const details = document.getElementById('modal-score-details');
     if (details) {
+      const blackRole = playerColor === 1 ? 'Tú' : 'IA';
+      const whiteRole = playerColor === 2 ? 'Tú' : 'IA';
       details.innerHTML = `
-        <div class="flex justify-between"><span class="text-inkSoft">Negras (Tú):</span><strong>${terr.blackScore.toFixed(1)} pts</strong></div>
-        <div class="flex justify-between"><span class="text-inkSoft">Blancas (IA + Komi ${terr.komi}):</span><strong>${terr.whiteScore.toFixed(1)} pts</strong></div>
-        <div class="flex justify-between"><span class="text-inkSoft">Capturas:</span><strong>Tú ${engine.captures[1]} · IA ${engine.captures[2]}</strong></div>
+        <div class="flex justify-between"><span class="text-inkSoft">Negras (${blackRole}):</span><strong>${terr.blackScore.toFixed(1)} pts</strong></div>
+        <div class="flex justify-between"><span class="text-inkSoft">Blancas (${whiteRole} + Komi ${terr.komi}):</span><strong>${terr.whiteScore.toFixed(1)} pts</strong></div>
+        <div class="flex justify-between"><span class="text-inkSoft">Capturas:</span><strong>Tú ${engine.captures[playerColor]} · IA ${engine.captures[aiColor]}</strong></div>
         <div class="flex justify-between"><span class="text-inkSoft">Total de jugadas:</span><strong>${engine.moveList.length}</strong></div>
       `;
     }
@@ -265,8 +302,8 @@ const GameController = (() => {
   function getCurrentMatchData() {
     return {
       title: `Partida Actual (${engine.size}×${engine.size} vs IA Nv.${aiLevel})`,
-      blackPlayer: 'Tú (Negras)',
-      whitePlayer: `IA Nivel ${aiLevel}`,
+      blackPlayer: playerColor === 1 ? 'Tú (Negras)' : `IA Nivel ${aiLevel}`,
+      whitePlayer: playerColor === 2 ? 'Tú (Blancas)' : `IA Nivel ${aiLevel}`,
       boardSize: engine.size,
       komi: 6.5,
       moves: engine.moveList.map(m => ({ color: m.color, r: m.r, c: m.c, pass: Boolean(m.pass) }))
@@ -283,6 +320,8 @@ const GameController = (() => {
     setText('captures-black', String(engine.captures[1]));
     setText('captures-white', String(engine.captures[2]));
     setText('move-counter', `Jugada ${engine.moveList.length} · Komi 6.5`);
+    setText('label-black', playerColor === 1 ? 'Tú (Negras)' : `IA Nv.${aiLevel}`);
+    setText('label-white', playerColor === 2 ? 'Tú (Blancas)' : `IA Nv.${aiLevel}`);
 
     const cardB = document.getElementById('card-black');
     const cardW = document.getElementById('card-white');
@@ -292,9 +331,16 @@ const GameController = (() => {
       if (cardB) cardB.classList.remove('ring-2', 'ring-ink');
       if (cardW) cardW.classList.remove('ring-2', 'ring-ink');
     } else if (aiThinking) {
+      const aiColor = getAiColor();
       setText('turn-indicator', 'La IA está pensando...');
-      if (cardB) cardB.classList.remove('ring-2', 'ring-ink');
-      if (cardW) cardW.classList.add('ring-2', 'ring-ink');
+      if (cardB) {
+        cardB.classList.toggle('ring-2', aiColor === 1);
+        cardB.classList.toggle('ring-ink', aiColor === 1);
+      }
+      if (cardW) {
+        cardW.classList.toggle('ring-2', aiColor === 2);
+        cardW.classList.toggle('ring-ink', aiColor === 2);
+      }
     } else {
       setText('turn-indicator', engine.turn === 1 ? 'Turno de Negras' : 'Turno de Blancas');
       if (cardB) {
@@ -320,6 +366,7 @@ const GameController = (() => {
     syncFromProgress,
     startNewGame,
     setBoardSize,
+    setColorPreference,
     setAILevel,
     toggleAutoScale,
     toggleAtari,
