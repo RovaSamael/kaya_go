@@ -3,12 +3,13 @@
  *************************************************************************/
 const LessonsModule = (() => {
   const LESSONS = [
+    // --- CAPÍTULO 1: PROCEDIMIENTO, LIBERTADES, CONEXIONES Y CAPTURA (Básico) ---
     {
       id: 'lesson_capture',
       level: 'Básico',
       title: 'Libertades y Captura',
-      theory: 'Una piedra blanca está rodeada por tres lados y solo le queda una libertad (está en Atari). Ocupa su última libertad para capturarla.',
-      goal: 'Juega con Negras para capturar la piedra blanca central.',
+      theory: 'Según el Cap. 1 de "The Way to Go", cada punto vacío adyacente en línea recta a una piedra es una libertad. Cuando ocupas todas las libertades de una unidad rival, la capturas.',
+      goal: 'Juega con Negras para ocupar la última libertad de la piedra blanca central y capturarla.',
       size: 7,
       setup: [
         [2, 3, 1], [3, 2, 1], [3, 4, 1],
@@ -16,14 +17,46 @@ const LessonsModule = (() => {
       ],
       solutions: [[4, 3]],
       hint: [4, 3],
-      successMsg: '¡Excelente! Has quitado la última libertad del grupo rival y lo has capturado.'
+      successMsg: '¡Excelente! Has quitado la última libertad de la piedra blanca y la has capturado como prisionera.'
+    },
+    {
+      id: 'lesson_capture_chain',
+      level: 'Básico',
+      title: 'Capturar una Unidad Conectada',
+      theory: 'Las piedras del mismo color conectadas en línea recta forman una unidad inseparable y comparten sus libertades. Si pierden su última libertad, caen todas juntas.',
+      goal: 'Encuentra la única libertad que le queda al grupo de tres piedras blancas para capturarlo entero.',
+      size: 7,
+      setup: [
+        [3, 2, 2], [3, 3, 2], [3, 4, 2],
+        [2, 2, 1], [2, 3, 1], [2, 4, 1],
+        [3, 1, 1], [3, 5, 1],
+        [4, 2, 1], [4, 4, 1]
+      ],
+      solutions: [[4, 3]],
+      hint: [4, 3],
+      successMsg: '¡Bien hecho! Al ocupar la última libertad compartida, las tres piedras blancas son capturadas.'
+    },
+    {
+      id: 'lesson_edge_capture',
+      level: 'Básico',
+      title: 'Bordes y Esquinas',
+      theory: 'Una piedra en el centro tiene 4 libertades, en el borde tiene 3 y en la esquina solo 2. Por eso es más fácil rodear y capturar piedras en los bordes y esquinas.',
+      goal: 'Aprovecha que la piedra blanca está en la esquina para capturarla en una jugada.',
+      size: 7,
+      setup: [
+        [0, 0, 2],
+        [0, 1, 1]
+      ],
+      solutions: [[1, 0]],
+      hint: [1, 0],
+      successMsg: '¡Exacto! En la esquina solo tenía dos libertades y has cerrado la última.'
     },
     {
       id: 'lesson_escape',
       level: 'Básico',
-      title: 'Escapar del Atari',
-      theory: 'Tu piedra negra está en peligro inmediato (solo tiene 1 libertad). Al extenderte hacia una intersección vacía, aumentas tus libertades.',
-      goal: 'Salva tu piedra negra extendiéndola para ganar nuevas libertades.',
+      title: 'Extender para Escapar del Atari',
+      theory: 'Cuando una unidad tiene una sola libertad está en Atari. Una forma directa de ganar libertades y evitar la captura es extenderse hacia una intersección vacía.',
+      goal: 'Salva tu piedra negra en Atari extendiéndola para ganar nuevas libertades.',
       size: 7,
       setup: [
         [3, 3, 1],
@@ -34,11 +67,43 @@ const LessonsModule = (() => {
       successMsg: '¡Bien salvada! Al extenderte has pasado de 1 libertad a 3 libertades.'
     },
     {
+      id: 'lesson_connect',
+      level: 'Básico',
+      title: 'Formar Conexiones',
+      theory: 'Otra forma de salvar una piedra en Atari es conectarla con otra unidad amiga adyacente: al unirse, suman y comparten todas sus libertades.',
+      goal: 'Conecta tu piedra negra amenazada con tu grupo de la derecha para salvarla.',
+      size: 7,
+      setup: [
+        [3, 2, 1], [3, 4, 1], [2, 4, 1],
+        [2, 2, 2], [3, 1, 2], [4, 2, 2]
+      ],
+      solutions: [[3, 3]],
+      hint: [3, 3],
+      successMsg: '¡Conexión sólida! Ahora todas tus piedras forman una única unidad con muchas libertades.'
+    },
+    {
+      id: 'lesson_capture_to_save',
+      level: 'Básico',
+      title: 'Capturar para Escapar',
+      theory: 'Como muestra el Diagrama 29 de la guía, si tu piedra está en Atari pero una piedra rival que la rodea también tiene una sola libertad, capturar primero abre nuevas libertades para ti.',
+      goal: 'Tu piedra en C5 está en Atari. Captura la piedra blanca de arriba para salvarla.',
+      size: 7,
+      setup: [
+        [2, 2, 1], [1, 1, 1], [1, 3, 1],
+        [1, 2, 2], [2, 1, 2], [2, 3, 2]
+      ],
+      solutions: [[0, 2]],
+      hint: [0, 2],
+      successMsg: '¡Gran respuesta! Al capturar la piedra blanca, tu piedra en C5 recupera libertades.'
+    },
+
+    // --- CAPÍTULOS 2 Y 4: ATRAPADO O SEGURO, DOS OJOS Y KO (Táctico) ---
+    {
       id: 'lesson_two_eyes',
       level: 'Táctico',
       title: 'Vida y Muerte: Dos Ojos',
-      theory: 'Un grupo necesita dos ojos separados para vivir permanentemente. Encuentra el punto vital que divide tu espacio interior en dos ojos independientes.',
-      goal: 'Coloca la piedra negra que garantiza dos ojos para tu grupo en la esquina.',
+      theory: 'Según el Cap. 2 ("Trapped or Safe"), un grupo necesita al menos dos ojos separados para vivir para siempre: el rival no puede jugar dentro de ninguno sin cometer suicidio.',
+      goal: 'Coloca la piedra negra en el punto vital que divide tu espacio en dos ojos independientes.',
       size: 7,
       setup: [
         [0, 1, 1], [1, 0, 1], [1, 1, 1], [1, 2, 1], [1, 3, 1], [0, 4, 1], [1, 4, 1],
@@ -49,10 +114,25 @@ const LessonsModule = (() => {
       successMsg: '¡Grupo vivo! Con dos ojos separados, Blancas nunca podrán capturarte.'
     },
     {
+      id: 'lesson_vital_point',
+      level: 'Táctico',
+      title: 'Destruir el Punto Vital',
+      theory: 'En el Cap. 2 se explica que si un grupo encierra un espacio pequeño de 3 puntos, quien juegue en el punto central decide la vida o muerte: si lo ocupas tú, el rival no podrá formar dos ojos.',
+      goal: 'Juega en el punto vital del grupo blanco en la esquina para impedirle hacer dos ojos.',
+      size: 7,
+      setup: [
+        [1, 0, 2], [1, 1, 2], [1, 2, 2], [1, 3, 2], [0, 3, 2],
+        [2, 0, 1], [2, 1, 1], [2, 2, 1], [2, 3, 1], [1, 4, 1], [0, 4, 1]
+      ],
+      solutions: [[0, 1]],
+      hint: [0, 1],
+      successMsg: '¡Punto vital ocupado! El grupo blanco queda reducido a un solo ojo y está atrapado.'
+    },
+    {
       id: 'lesson_double_atari',
       level: 'Táctico',
       title: 'Doble Atari',
-      theory: 'El Doble Atari es un tesuji clásico que amenaza dos piedras rivales simultáneamente. Tu oponente solo podrá salvar una de ellas.',
+      theory: 'El Doble Atari es un tesuji clásico que amenaza dos unidades rivales simultáneamente. Tu oponente solo podrá salvar una de ellas en su turno.',
       goal: 'Encuentra la jugada de Negras que pone en Atari a dos piedras blancas a la vez.',
       size: 7,
       setup: [
@@ -62,6 +142,68 @@ const LessonsModule = (() => {
       solutions: [[3, 3]],
       hint: [3, 3],
       successMsg: '¡Magnífico Tesuji! Ambas piedras blancas quedan en Atari y al menos una caerá.'
+    },
+    {
+      id: 'lesson_ko_capture',
+      level: 'Táctico',
+      title: 'La Regla del Ko',
+      theory: 'El Cap. 4 ("The Rule of Ko") explica que "Ko" significa eternidad: para evitar capturas infinitas, la regla prohíbe repetir inmediatamente la posición global anterior del tablero. Primero hay que jugar una amenaza en otro lugar.',
+      goal: 'Captura la piedra blanca para iniciar el Ko (Blancas no podrán recapturar de inmediato).',
+      size: 7,
+      setup: [
+        [2, 3, 1], [3, 2, 1], [4, 3, 1],
+        [2, 4, 2], [3, 5, 2], [4, 4, 2], [3, 3, 2]
+      ],
+      solutions: [[3, 4]],
+      hint: [3, 4],
+      successMsg: '¡Ko iniciado! Blancas tienen prohibido recapturar en D4 inmediatamente y deben buscar una amenaza fuera.'
+    },
+
+    // --- CAPÍTULOS 3 Y 5: FIN DE PARTIDA Y PROVERBIOS PARA PRINCIPIANTES (Estrategia) ---
+    {
+      id: 'lesson_close_wall',
+      level: 'Estrategia',
+      title: 'Cerrar la Frontera',
+      theory: 'El Cap. 3 ("Ending the Game") recuerda que no se debe pasar mientras queden muros incompletos. Si hay una brecha en tu frontera, el rival puede invadir tu territorio.',
+      goal: 'Cierra la brecha en tu muro derecho para asegurar tu territorio antes del final de la partida.',
+      size: 7,
+      setup: [
+        [0, 4, 1], [1, 4, 1], [2, 4, 1], [4, 4, 1], [5, 4, 1], [6, 4, 1],
+        [0, 3, 2], [1, 3, 2], [2, 3, 2], [3, 3, 2], [4, 3, 2], [5, 3, 2], [6, 3, 2]
+      ],
+      solutions: [[3, 4]],
+      hint: [3, 4],
+      successMsg: '¡Frontera sellada! Ahora tu territorio derecho está completamente rodeado y seguro.'
+    },
+    {
+      id: 'lesson_divide_conquer',
+      level: 'Estrategia',
+      title: 'Proverbio: Divide y Vencerás',
+      theory: 'Uno de los proverbios del Cap. 5 es "Divide and Conquer": impide que las piedras enemigas se conecten, ya que las unidades aisladas son mucho más fáciles de atacar y rodear.',
+      goal: 'Corta entre las dos piedras blancas separadas por un salto para evitar que formen una unidad.',
+      size: 7,
+      setup: [
+        [3, 1, 2], [3, 2, 2], [3, 4, 2], [3, 5, 2],
+        [2, 3, 1]
+      ],
+      solutions: [[3, 3]],
+      hint: [3, 3],
+      successMsg: '¡Corte perfecto! Ahora Blancas tienen dos grupos separados que defender.'
+    },
+    {
+      id: 'lesson_keep_connected',
+      level: 'Estrategia',
+      title: 'Proverbio: Mantén tus Piedras Conectadas',
+      theory: 'El proverbio "Keep Your Stones Connected" aconseja mantener tus piedras a distancia de conexión. Si el rival amenaza con cortar tu salto de un punto, conecta sólidamente.',
+      goal: 'Une tus dos grupos negros antes de que Blancas los dividan por el centro.',
+      size: 7,
+      setup: [
+        [3, 1, 1], [3, 2, 1], [3, 4, 1], [3, 5, 1],
+        [2, 3, 2], [4, 3, 2]
+      ],
+      solutions: [[3, 3]],
+      hint: [3, 3],
+      successMsg: '¡Unidad reforzada! Tus piedras quedan conectadas y seguras frente al corte.'
     },
     {
       id: 'lesson_net',
