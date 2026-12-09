@@ -42,8 +42,25 @@ const GameController = (() => {
   function syncFromProgress() {
     const p = ProgressModule.getData();
     aiLevel = p.aiLevel || 1;
+    boardSize = [9, 13, 19].includes(Number(p.boardSize)) ? Number(p.boardSize) : 9;
+    colorPreference = ['black', 'random', 'white'].includes(p.colorPreference) ? p.colorPreference : 'black';
+
     const autoToggle = document.getElementById('toggle-autoscale');
     if (autoToggle) autoToggle.checked = Boolean(p.autoScale);
+
+    const atariToggle = document.getElementById('toggle-atari');
+    if (atariToggle) atariToggle.checked = Boolean(p.showAtari);
+    if (renderer) {
+      renderer.showAtari = Boolean(p.showAtari);
+      renderer.draw(engine);
+    }
+
+    if (typeof SoundEngine !== 'undefined' && SoundEngine.setMuted) {
+      SoundEngine.setMuted(Boolean(p.muted));
+    }
+
+    updateBoardSizeUI();
+    updateColorPreferenceUI();
     updateAILevelUI();
   }
 
@@ -76,26 +93,36 @@ const GameController = (() => {
     }
   }
 
-  function setColorPreference(pref) {
-    if (!['black', 'random', 'white'].includes(pref)) return;
-    colorPreference = pref;
+  function updateColorPreferenceUI() {
     document.querySelectorAll('.color-pref-btn').forEach(btn => {
       const active = btn.getAttribute('data-color') === colorPreference;
       btn.className = active
         ? 'color-pref-btn py-2 rounded-xl text-xs font-bold bg-ink text-washi transition flex items-center justify-center gap-1.5'
         : 'color-pref-btn py-2 rounded-xl text-xs font-bold bg-washiDark text-inkSoft hover:text-ink transition flex items-center justify-center gap-1.5';
     });
+  }
+
+  function setColorPreference(pref) {
+    if (!['black', 'random', 'white'].includes(pref)) return;
+    colorPreference = pref;
+    ProgressModule.setPreferences({ colorPreference });
+    updateColorPreferenceUI();
     startNewGame();
   }
 
-  function setBoardSize(size) {
-    boardSize = Number(size) || 9;
+  function updateBoardSizeUI() {
     document.querySelectorAll('.board-size-btn').forEach(btn => {
       const active = Number(btn.getAttribute('data-size')) === boardSize;
       btn.className = active
         ? 'board-size-btn py-2 rounded-xl text-xs font-bold bg-ink text-washi transition'
         : 'board-size-btn py-2 rounded-xl text-xs font-bold bg-washiDark text-inkSoft hover:text-ink transition';
     });
+  }
+
+  function setBoardSize(size) {
+    boardSize = Number(size) || 9;
+    ProgressModule.setPreferences({ boardSize });
+    updateBoardSizeUI();
     startNewGame();
   }
 
@@ -127,6 +154,7 @@ const GameController = (() => {
   }
 
   function toggleAtari(checked) {
+    ProgressModule.setPreferences({ showAtari: checked });
     if (renderer) {
       renderer.showAtari = checked;
       renderer.draw(engine);

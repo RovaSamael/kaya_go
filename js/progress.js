@@ -21,6 +21,10 @@ const ProgressModule = (() => {
       streak: 0,
       aiLevel: 1,
       autoScale: true,
+      boardSize: 9,
+      colorPreference: 'black',
+      showAtari: false,
+      muted: false,
       completedLessons: [],
       readRules: [],
       unlockedBadges: [],
@@ -30,26 +34,36 @@ const ProgressModule = (() => {
 
   let data = defaultData();
 
+  function sanitizeData(parsed) {
+    const validSize = [9, 13, 19].includes(Number(parsed.boardSize)) ? Number(parsed.boardSize) : 9;
+    const validColor = ['black', 'random', 'white'].includes(parsed.colorPreference) ? parsed.colorPreference : 'black';
+    return {
+      ...defaultData(),
+      ...parsed,
+      xp: Number(parsed.xp) || 0,
+      wins: Number(parsed.wins) || 0,
+      losses: Number(parsed.losses) || 0,
+      streak: Number(parsed.streak) || 0,
+      aiLevel: Math.min(5, Math.max(1, Number(parsed.aiLevel) || 1)),
+      autoScale: parsed.autoScale !== undefined ? Boolean(parsed.autoScale) : true,
+      boardSize: validSize,
+      colorPreference: validColor,
+      showAtari: Boolean(parsed.showAtari),
+      muted: Boolean(parsed.muted),
+      completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
+      readRules: Array.isArray(parsed.readRules) ? parsed.readRules : [],
+      unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [],
+      history: Array.isArray(parsed.history) ? parsed.history : []
+    };
+  }
+
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          data = {
-            ...defaultData(),
-            ...parsed,
-            xp: Number(parsed.xp) || 0,
-            wins: Number(parsed.wins) || 0,
-            losses: Number(parsed.losses) || 0,
-            streak: Number(parsed.streak) || 0,
-            aiLevel: Math.min(5, Math.max(1, Number(parsed.aiLevel) || 1)),
-            autoScale: parsed.autoScale !== undefined ? Boolean(parsed.autoScale) : true,
-            completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
-            readRules: Array.isArray(parsed.readRules) ? parsed.readRules : [],
-            unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [],
-            history: Array.isArray(parsed.history) ? parsed.history : []
-          };
+          data = sanitizeData(parsed);
         }
       }
     } catch (e) {
@@ -213,7 +227,10 @@ const ProgressModule = (() => {
     setText('prog-losses', String(data.losses));
     setText('prog-streak', String(data.streak));
     setText('prog-ai-level', `Nivel ${data.aiLevel}`);
-    setText('prog-lessons-count', `${data.completedLessons.length} / 5`);
+    const totalLessons = (typeof LessonsModule !== 'undefined' && LessonsModule.getTotalCount)
+      ? LessonsModule.getTotalCount()
+      : 14;
+    setText('prog-lessons-count', `${data.completedLessons.length} / ${totalLessons}`);
     setText('prog-rules-count', `${data.readRules.length} / 7`);
 
     const badgesGrid = document.getElementById('badges-grid');
@@ -268,6 +285,70 @@ const ProgressModule = (() => {
     }
   }
 
+  function setPreferences(partial) {
+    if (!partial || typeof partial !== 'object') return;
+    if ([9, 13, 19].includes(Number(partial.boardSize))) {
+      data.boardSize = Number(partial.boardSize);
+    }
+    if (['black', 'random', 'white'].includes(partial.colorPreference)) {
+      data.colorPreference = partial.colorPreference;
+    }
+    if (partial.showAtari !== undefined) {
+      data.showAtari = Boolean(partial.showAtari);
+    }
+    if (partial.muted !== undefined) {
+      data.muted = Boolean(partial.muted);
+    }
+    save();
+  }
+
+  function exportProgress() {
+    try {
+      const payload = JSON.stringify(data, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kayago-progreso-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Progreso exportado correctamente.', 'success');
+    } catch (e) {
+      showToast('No se pudo exportar el progreso.', 'error');
+    }
+  }
+
+  function importProgressFromFile(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+        data = sanitizeData(parsed);
+        save();
+        if (typeof GameController !== 'undefined' && GameController.syncFromProgress) {
+          GameController.syncFromProgress();
+        }
+        if (typeof LessonsModule !== 'undefined' && LessonsModule.renderList) {
+          LessonsModule.renderList();
+        }
+        if (typeof RulesModule !== 'undefined' && RulesModule.renderAll) {
+          RulesModule.renderAll();
+        }
+        showToast('Progreso y preferencias restaurados.', 'success');
+      } catch (e) {
+        showToast('El archivo JSON no es válido.', 'error');
+      } finally {
+        event.target.value = '';
+      }
+    };
+    reader.readAsText(file);
+  }
+
   return {
     load,
     save,
@@ -277,6 +358,9 @@ const ProgressModule = (() => {
     toggleRuleRead,
     setAutoScale,
     setAILevel,
+    setPreferences,
+    exportProgress,
+    importProgressFromFile,
     requestReset,
     cancelReset,
     resetConfirm,

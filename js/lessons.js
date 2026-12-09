@@ -474,6 +474,7 @@ const LessonsModule = (() => {
     resetCurrent,
     nextLesson,
     loadCustomJSON,
+    getTotalCount: () => LESSONS.length,
     resize
   };
 })();

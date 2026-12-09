@@ -70,13 +70,25 @@ const SoundEngine = (() => {
     setTimeout(() => playStone(), 85);
   }
 
-  function toggleMute() {
-    muted = !muted;
+  function applyMuteUI() {
     const onIcon = document.getElementById('icon-sound-on');
     const offIcon = document.getElementById('icon-sound-off');
     if (onIcon) onIcon.classList.toggle('hidden', muted);
     if (offIcon) offIcon.classList.toggle('hidden', !muted);
   }
 
-  return { playStone, playCapture, toggleMute };
+  function setMuted(nextMuted) {
+    muted = Boolean(nextMuted);
+    applyMuteUI();
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    applyMuteUI();
+    if (typeof ProgressModule !== 'undefined' && ProgressModule.setPreferences) {
+      ProgressModule.setPreferences({ muted });
+    }
+  }
+
+  return { playStone, playCapture, toggleMute, setMuted };
 })();
