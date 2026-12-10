@@ -3,10 +3,11 @@
  *************************************************************************/
 const LessonsModule = (() => {
   const LESSONS = [
-    // --- CAPÍTULO 1: PROCEDIMIENTO, LIBERTADES, CONEXIONES Y CAPTURA (Básico) ---
+    // --- CAPÍTULO 1: EL PROCEDIMIENTO DEL GO ---
     {
       id: 'lesson_capture',
-      level: 'Básico',
+      level: 'Cap. 1',
+      chapterLabel: '1. Procedimiento',
       title: 'Libertades y Captura',
       theory: 'Según el Cap. 1 de "The Way to Go", cada punto vacío adyacente en línea recta a una piedra es una libertad. Cuando ocupas todas las libertades de una unidad rival, la capturas.',
       goal: 'Juega con Negras para ocupar la última libertad de la piedra blanca central y capturarla.',
@@ -21,7 +22,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_capture_chain',
-      level: 'Básico',
+      level: 'Cap. 1',
+      chapterLabel: '1. Procedimiento',
       title: 'Capturar una Unidad Conectada',
       theory: 'Las piedras del mismo color conectadas en línea recta forman una unidad inseparable y comparten sus libertades. Si pierden su última libertad, caen todas juntas.',
       goal: 'Encuentra la única libertad que le queda al grupo de tres piedras blancas para capturarlo entero.',
@@ -38,7 +40,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_edge_capture',
-      level: 'Básico',
+      level: 'Cap. 1',
+      chapterLabel: '1. Procedimiento',
       title: 'Bordes y Esquinas',
       theory: 'Una piedra en el centro tiene 4 libertades, en el borde tiene 3 y en la esquina solo 2. Por eso es más fácil rodear y capturar piedras en los bordes y esquinas.',
       goal: 'Aprovecha que la piedra blanca está en la esquina para capturarla en una jugada.',
@@ -53,7 +56,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_escape',
-      level: 'Básico',
+      level: 'Cap. 1',
+      chapterLabel: '1. Procedimiento',
       title: 'Extender para Escapar del Atari',
       theory: 'Cuando una unidad tiene una sola libertad está en Atari. Una forma directa de ganar libertades y evitar la captura es extenderse hacia una intersección vacía.',
       goal: 'Salva tu piedra negra en Atari extendiéndola para ganar nuevas libertades.',
@@ -68,7 +72,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_connect',
-      level: 'Básico',
+      level: 'Cap. 1',
+      chapterLabel: '1. Procedimiento',
       title: 'Formar Conexiones',
       theory: 'Otra forma de salvar una piedra en Atari es conectarla con otra unidad amiga adyacente: al unirse, suman y comparten todas sus libertades.',
       goal: 'Conecta tu piedra negra amenazada con tu grupo de la derecha para salvarla.',
@@ -83,7 +88,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_capture_to_save',
-      level: 'Básico',
+      level: 'Cap. 1',
+      chapterLabel: '1. Procedimiento',
       title: 'Capturar para Escapar',
       theory: 'Como muestra el Diagrama 29 de la guía, si tu piedra está en Atari pero una piedra rival que la rodea también tiene una sola libertad, capturar primero abre nuevas libertades para ti.',
       goal: 'Tu piedra en C5 está en Atari. Captura la piedra blanca de arriba para salvarla.',
@@ -97,10 +103,11 @@ const LessonsModule = (() => {
       successMsg: '¡Gran respuesta! Al capturar la piedra blanca, tu piedra en C5 recupera libertades.'
     },
 
-    // --- CAPÍTULOS 2 Y 4: ATRAPADO O SEGURO, DOS OJOS Y KO (Táctico) ---
+    // --- CAPÍTULO 2: ATRAPADO O SEGURO ---
     {
       id: 'lesson_two_eyes',
-      level: 'Táctico',
+      level: 'Cap. 2',
+      chapterLabel: '2. Atrapado o Seguro',
       title: 'Vida y Muerte: Dos Ojos',
       theory: 'Según el Cap. 2 ("Trapped or Safe"), un grupo necesita al menos dos ojos separados para vivir para siempre: el rival no puede jugar dentro de ninguno sin cometer suicidio.',
       goal: 'Coloca la piedra negra en el punto vital que divide tu espacio en dos ojos independientes.',
@@ -115,7 +122,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_vital_point',
-      level: 'Táctico',
+      level: 'Cap. 2',
+      chapterLabel: '2. Atrapado o Seguro',
       title: 'Destruir el Punto Vital',
       theory: 'En el Cap. 2 se explica que si un grupo encierra un espacio pequeño de 3 puntos, quien juegue en el punto central decide la vida o muerte: si lo ocupas tú, el rival no podrá formar dos ojos.',
       goal: 'Juega en el punto vital del grupo blanco en la esquina para impedirle hacer dos ojos.',
@@ -130,7 +138,8 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_double_atari',
-      level: 'Táctico',
+      level: 'Cap. 2',
+      chapterLabel: '2. Atrapado o Seguro',
       title: 'Doble Atari',
       theory: 'El Doble Atari es un tesuji clásico que amenaza dos unidades rivales simultáneamente. Tu oponente solo podrá salvar una de ellas en su turno.',
       goal: 'Encuentra la jugada de Negras que pone en Atari a dos piedras blancas a la vez.',
@@ -143,26 +152,12 @@ const LessonsModule = (() => {
       hint: [3, 3],
       successMsg: '¡Magnífico Tesuji! Ambas piedras blancas quedan en Atari y al menos una caerá.'
     },
-    {
-      id: 'lesson_ko_capture',
-      level: 'Táctico',
-      title: 'La Regla del Ko',
-      theory: 'El Cap. 4 ("The Rule of Ko") explica que "Ko" significa eternidad: para evitar capturas infinitas, la regla prohíbe repetir inmediatamente la posición global anterior del tablero. Primero hay que jugar una amenaza en otro lugar.',
-      goal: 'Captura la piedra blanca para iniciar el Ko (Blancas no podrán recapturar de inmediato).',
-      size: 7,
-      setup: [
-        [2, 3, 1], [3, 2, 1], [4, 3, 1],
-        [2, 4, 2], [3, 5, 2], [4, 4, 2], [3, 3, 2]
-      ],
-      solutions: [[3, 4]],
-      hint: [3, 4],
-      successMsg: '¡Ko iniciado! Blancas tienen prohibido recapturar en D4 inmediatamente y deben buscar una amenaza fuera.'
-    },
 
-    // --- CAPÍTULOS 3 Y 5: FIN DE PARTIDA Y PROVERBIOS PARA PRINCIPIANTES (Estrategia) ---
+    // --- CAPÍTULO 3: FINALIZAR LA PARTIDA ---
     {
       id: 'lesson_close_wall',
-      level: 'Estrategia',
+      level: 'Cap. 3',
+      chapterLabel: '3. Fin de Partida',
       title: 'Cerrar la Frontera',
       theory: 'El Cap. 3 ("Ending the Game") recuerda que no se debe pasar mientras queden muros incompletos. Si hay una brecha en tu frontera, el rival puede invadir tu territorio.',
       goal: 'Cierra la brecha en tu muro derecho para asegurar tu territorio antes del final de la partida.',
@@ -176,9 +171,63 @@ const LessonsModule = (() => {
       successMsg: '¡Frontera sellada! Ahora tu territorio derecho está completamente rodeado y seguro.'
     },
     {
+      id: 'lesson_fill_dame',
+      level: 'Cap. 3',
+      chapterLabel: '3. Fin de Partida',
+      title: 'Rellenar los Dame (Puntos Neutrales)',
+      theory: 'Según el Cap. 3, los "dame" son intersecciones vacías entre muros rivales que ninguno de los dos bandos puede rodear. Los jugadores los rellenan antes de pasar para finalizar la partida.',
+      goal: 'Ocupa el único punto neutral (dame) que queda entre las fronteras de Negras y Blancas.',
+      size: 7,
+      setup: [
+        [0, 4, 1], [1, 4, 1], [2, 4, 1], [3, 4, 1], [4, 4, 1], [5, 4, 1], [6, 4, 1],
+        [0, 2, 2], [1, 2, 2], [2, 2, 2], [3, 2, 2], [4, 2, 2], [5, 2, 2], [6, 2, 2],
+        [0, 3, 1], [1, 3, 1], [2, 3, 2], [4, 3, 2], [5, 3, 1], [6, 3, 1]
+      ],
+      solutions: [[3, 3]],
+      hint: [3, 3],
+      successMsg: '¡Dame cubierto! Con todos los puntos neutrales ocupados, ambos jugadores ya pueden pasar.'
+    },
+
+    // --- CAPÍTULO 4: LA REGLA DEL KO ---
+    {
+      id: 'lesson_ko_capture',
+      level: 'Cap. 4',
+      chapterLabel: '4. Regla del Ko',
+      title: 'Iniciar un Ko',
+      theory: 'El Cap. 4 ("The Rule of Ko") explica que "Ko" significa eternidad: para evitar capturas infinitas, la regla prohíbe repetir inmediatamente la posición global anterior del tablero.',
+      goal: 'Captura la piedra blanca para iniciar el Ko (Blancas no podrán recapturar de inmediato).',
+      size: 7,
+      setup: [
+        [2, 3, 1], [3, 2, 1], [4, 3, 1],
+        [2, 4, 2], [3, 5, 2], [4, 4, 2], [3, 3, 2]
+      ],
+      solutions: [[3, 4]],
+      hint: [3, 4],
+      successMsg: '¡Ko iniciado! Blancas tienen prohibido recapturar en D4 inmediatamente y deben buscar una amenaza fuera.'
+    },
+    {
+      id: 'lesson_ko_connect',
+      level: 'Cap. 4',
+      chapterLabel: '4. Regla del Ko',
+      title: 'Conectar y Ganar el Ko',
+      theory: 'Como explica el Cap. 4, si el rival ignora tu amenaza de Ko o te cede el turno, puedes conectar sólidamente en el punto del Ko para asegurar tus piedras de forma definitiva.',
+      goal: 'Conecta en el punto del Ko para unir tus piedras y eliminar la amenaza de captura.',
+      size: 7,
+      setup: [
+        [2, 3, 1], [3, 2, 1], [4, 3, 1], [3, 4, 1],
+        [2, 4, 2], [3, 5, 2], [4, 4, 2]
+      ],
+      solutions: [[3, 3]],
+      hint: [3, 3],
+      successMsg: '¡Ko resuelto! Tu grupo queda conectado de forma sólida e invulnerable.'
+    },
+
+    // --- CAPÍTULO 5: PROVERBIOS PARA PRINCIPIANTES ---
+    {
       id: 'lesson_divide_conquer',
-      level: 'Estrategia',
-      title: 'Proverbio: Divide y Vencerás',
+      level: 'Cap. 5',
+      chapterLabel: '5. Proverbios',
+      title: 'Divide y Vencerás',
       theory: 'Uno de los proverbios del Cap. 5 es "Divide and Conquer": impide que las piedras enemigas se conecten, ya que las unidades aisladas son mucho más fáciles de atacar y rodear.',
       goal: 'Corta entre las dos piedras blancas separadas por un salto para evitar que formen una unidad.',
       size: 7,
@@ -192,8 +241,9 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_keep_connected',
-      level: 'Estrategia',
-      title: 'Proverbio: Mantén tus Piedras Conectadas',
+      level: 'Cap. 5',
+      chapterLabel: '5. Proverbios',
+      title: 'Mantén tus Piedras Conectadas',
       theory: 'El proverbio "Keep Your Stones Connected" aconseja mantener tus piedras a distancia de conexión. Si el rival amenaza con cortar tu salto de un punto, conecta sólidamente.',
       goal: 'Une tus dos grupos negros antes de que Blancas los dividan por el centro.',
       size: 7,
@@ -207,9 +257,10 @@ const LessonsModule = (() => {
     },
     {
       id: 'lesson_net',
-      level: 'Estrategia',
+      level: 'Cap. 5',
+      chapterLabel: '5. Proverbios',
       title: 'Captura en Red (Geta)',
-      theory: 'A veces no hace falta dar Atari directo: rodear a distancia con una "Red" (Geta) impide que la piedra enemiga escape por cualquier dirección.',
+      theory: 'Aplicando la visión global de los proverbios del Cap. 5, a veces es mejor rodear a distancia con una "Red" (Geta) que dar Atari directo, impidiendo que la piedra enemiga escape.',
       goal: 'Atrapa la piedra blanca central con una jugada en red.',
       size: 7,
       setup: [
@@ -295,8 +346,8 @@ const LessonsModule = (() => {
     document.querySelectorAll('.lesson-filter-btn').forEach(btn => {
       const active = btn.getAttribute('data-filter') === cat;
       btn.className = active
-        ? 'lesson-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-ink text-washi transition'
-        : 'lesson-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition';
+        ? 'lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink text-washi transition'
+        : 'lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition';
     });
     renderList();
   }
@@ -322,7 +373,7 @@ const LessonsModule = (() => {
         <button onclick="LessonsModule.selectById('${l.id}')"
           class="w-full text-left p-4 rounded-2xl border transition ${isActive ? 'bg-white border-ink shadow-md' : 'bg-white/75 border-ink/10 hover:bg-white'}">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-kaya/20 text-kayaDark">${l.level}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-kaya/20 text-kayaDark">${l.chapterLabel || l.level}</span>
             <span class="text-xs font-semibold ${isDone ? 'text-bamboo' : 'text-inkSoft'}">${isDone ? '✓ Completado' : 'Pendiente'}</span>
           </div>
           <div class="font-serif font-bold text-base text-ink">${l.title}</div>
@@ -349,7 +400,7 @@ const LessonsModule = (() => {
     }
     engine.turn = 1;
 
-    setText('active-lesson-badge', lesson.level || 'Reto');
+    setText('active-lesson-badge', lesson.chapterLabel || lesson.level || 'Reto');
     setText('active-lesson-title', lesson.title || 'Reto');
     setText('active-lesson-theory', lesson.theory || '');
     setText('active-lesson-goal', lesson.goal || '');

@@ -314,15 +314,17 @@
         <!-- Progreso y filtros de retos -->
         <div class="bg-white/85 backdrop-blur-sm border border-ink/10 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="LessonsModule.filter('all')" data-filter="all" class="lesson-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-ink text-washi transition">Todos</button>
-            <button onclick="LessonsModule.filter('Básico')" data-filter="Básico" class="lesson-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">Principiante</button>
-            <button onclick="LessonsModule.filter('Táctico')" data-filter="Táctico" class="lesson-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">Intermedio</button>
-            <button onclick="LessonsModule.filter('Estrategia')" data-filter="Estrategia" class="lesson-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">Avanzado</button>
+            <button onclick="LessonsModule.filter('all')" data-filter="all" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink text-washi transition">Todos</button>
+            <button onclick="LessonsModule.filter('Cap. 1')" data-filter="Cap. 1" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">1. Procedimiento</button>
+            <button onclick="LessonsModule.filter('Cap. 2')" data-filter="Cap. 2" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">2. Atrapado o Seguro</button>
+            <button onclick="LessonsModule.filter('Cap. 3')" data-filter="Cap. 3" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">3. Fin de Partida</button>
+            <button onclick="LessonsModule.filter('Cap. 4')" data-filter="Cap. 4" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">4. Regla del Ko</button>
+            <button onclick="LessonsModule.filter('Cap. 5')" data-filter="Cap. 5" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-ink/10 text-inkSoft hover:text-ink transition">5. Proverbios</button>
           </div>
           <div class="w-full md:w-64">
             <div class="flex justify-between text-xs font-semibold mb-1.5">
               <span class="text-ink">Retos Superados</span>
-              <span id="lessons-progress-text" class="text-bamboo">0 / 5 completados</span>
+              <span id="lessons-progress-text" class="text-bamboo">0 / 16 completados</span>
             </div>
             <div class="w-full h-2.5 bg-washiDark rounded-full overflow-hidden">
               <div id="lessons-progress-bar" class="h-full bg-bamboo rounded-full transition-all duration-500" style="width: 0%"></div>
