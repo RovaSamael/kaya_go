@@ -187,6 +187,64 @@ const LessonsModule = (() => {
       hint: [3, 3],
       successMsg: '¡Dame cubierto! Con todos los puntos neutrales ocupados, ambos jugadores ya pueden pasar.'
     },
+    {
+      id: 'lesson_loose_ends_dia1',
+      level: 'Cap. 3',
+      chapterLabel: '3. Fin de Partida',
+      title: 'Cabos Sueltos · Diagrama 1',
+      theory: 'En "Tying Up the Loose Ends" (Dia. 1), Negras aún no pueden pasar: el muro blanco tiene una brecha abierta para invadir su territorio, y además una piedra negra en el borde inferior está en Atari.',
+      goal: 'Decide antes de pasar: irrumpe por la brecha del muro blanco o conecta tu piedra negra en Atari.',
+      size: 7,
+      setup: [
+        [0, 2, 2], [1, 2, 2], [3, 2, 2], [4, 2, 2], [5, 2, 2], [6, 2, 2], [6, 4, 2],
+        [0, 3, 1], [1, 3, 1], [2, 3, 1], [3, 3, 1], [4, 3, 1], [6, 3, 1]
+      ],
+      solutions: [[2, 2], [5, 3]],
+      hint: [2, 2],
+      successMsg: '¡Bien visto! Mientras queden brechas en los muros o piedras en Atari en la frontera, no es momento de pasar.'
+    },
+    {
+      id: 'lesson_loose_ends_dia2',
+      level: 'Cap. 3',
+      chapterLabel: '3. Fin de Partida',
+      title: 'Cabos Sueltos · Diagrama 2',
+      theory: 'En "Tying Up the Loose Ends" (Dia. 2), tampoco se puede pasar: hay una piedra blanca en Atari, una piedra negra en Atari y los muros fronterizos aún están sin cerrar.',
+      goal: 'Resuelve los cabos sueltos: captura la piedra blanca en Atari o salva tu piedra negra conectándola.',
+      size: 7,
+      setup: [
+        [0, 2, 2], [1, 2, 2], [2, 3, 2], [3, 2, 2], [4, 1, 2], [5, 2, 2], [6, 2, 2],
+        [0, 3, 1], [1, 3, 1], [2, 4, 1], [3, 3, 1], [4, 2, 1], [4, 4, 1], [5, 3, 1], [6, 3, 1]
+      ],
+      solutions: [[2, 2], [4, 3]],
+      hint: [2, 2],
+      successMsg: '¡Correcto! Has aprovechado la situación de Atari en la frontera antes de cerrar el juego.'
+    },
+    {
+      id: 'lesson_loose_ends_dia3',
+      level: 'Cap. 3',
+      chapterLabel: '3. Fin de Partida',
+      title: 'Cabos Sueltos · Diagrama 3 (Punto X)',
+      theory: 'En "Tying Up the Loose Ends" (Dia. 3), todos los muros están completos y no hay piedras en Atari en la frontera (hay 2 piedras blancas atrapadas arriba a la izquierda y 2 negras arriba a la derecha). Solo queda un punto neutral X sin ocupar.',
+      goal: 'Juega en el último punto neutral (X) para no ser el primero en pasar y entregar un prisionero.',
+      size: 9,
+      setup: [
+        // Esquina superior izquierda: muro negro + 2 blancas atrapadas
+        [0, 3, 1], [1, 3, 1], [2, 3, 1], [2, 2, 1], [2, 1, 1], [2, 0, 1],
+        [0, 0, 2], [0, 1, 2],
+        // Conexión central y territorio inferior derecho de Negras
+        [3, 2, 1], [3, 3, 1], [4, 4, 1], [5, 4, 1], [6, 4, 1], [7, 4, 1], [8, 4, 1],
+        [6, 6, 1], [7, 6, 1],
+        // Esquina superior derecha: muro blanco + 2 negras atrapadas
+        [0, 4, 2], [1, 4, 2], [2, 4, 2], [3, 4, 2], [3, 5, 2], [3, 6, 2], [3, 7, 2], [3, 8, 2],
+        [0, 7, 1], [0, 8, 1],
+        // Territorio inferior izquierdo de Blancas
+        [3, 0, 2], [3, 1, 2], [4, 2, 2], [5, 3, 2], [6, 3, 2], [7, 3, 2], [8, 3, 2],
+        [6, 1, 2], [7, 1, 2]
+      ],
+      solutions: [[4, 3]],
+      hint: [4, 3],
+      successMsg: '¡Exacto! Ese es el punto X (dame). Tras ocuparlo, ambos jugadores ya pueden pasar y contar el territorio.'
+    },
 
     // --- CAPÍTULO 4: LA REGLA DEL KO ---
     {
